@@ -2,7 +2,7 @@
 
 A guide to reading the code of cross-shop: what each part does, how a search moves through it, what lands on disk, and why it is built the way it is. Read it next to the code; every section names the files it describes.
 
-What the project found is in the [README](../README.md); every bug and surprise, with its evidence, is in [LEARNINGS.md](../LEARNINGS.md) (referred to below as "bug N"); the Shein evidence is in [shein.md](shein.md).
+What the project found is in [findings.md](findings.md); every bug and surprise, with its evidence, is in [LEARNINGS.md](../LEARNINGS.md) (referred to below as "bug N"); the Shein evidence is in [shein.md](shein.md).
 
 ## Contents
 
@@ -93,7 +93,7 @@ config/queries.yml           the engines and the 8 starter queries
 config.ru                    Rack entry point for the site
 fixtures/                    saved responses, pages, ledger, fingerprints (section 8)
 data/                        match labels, agent fix log and diffs
-docs/                        README images, shein.md, this file
+docs/                        findings.md and its images, shein.md, this file
 test/                        mirrors lib/ (section 12)
 ```
 
@@ -327,7 +327,7 @@ SearchApi answered twice with "Shein didn't return any results." for pages that 
 - Rows (`.s-card__attribute-row`) have no meaningful class names, and auction cards have extra rows, so reading by position shifts by one. Each row is recognised by what it says: the first starting with `$` is the price (a range when it contains " to "); a bid count or "Buy It Now"/"or Best Offer" is `buying_format`; text with delivery, shipping or postage is `shipping` (with `extracted_shipping`, 0.0 for "Free"); "N sold" is `items_sold`; anything else goes to `extensions`.
 - Rating and review count come from the card's text ("4.5 out of 5 stars", "120 product ratings").
 - `words(node)` joins text nodes with spaces; `node.text` would glue "Time left" and "1d 4h" together.
-- No `is_sponsored`: eBay draws "Sponsored" as an SVG with look-alike letters, and every card carries it in the raw HTML, so it cannot be read from the server's page (the README's "one surprise").
+- No `is_sponsored`: eBay draws "Sponsored" as an SVG with look-alike letters, and every card carries it in the raw HTML, so it cannot be read from the server's page ([findings.md](findings.md), "One surprise").
 
 **[parser_comparison.rb](../lib/cross_shop/parser_comparison.rb): `ParserComparison.compare(ours:, theirs:)`.** Pairs listings by item ID. Only listings present in both are compared, because the two sides were fetched at different times from different places; the rest are listed as `only_ours` and `only_theirs`. For each field in `FIELDS` it counts `agree`, `differ`, `only_ours` and `only_theirs`, with up to five examples of differences. Numbers agree within half a cent; strings agree ignoring whitespace.
 
@@ -541,7 +541,7 @@ No request leaves the machine.
 | `data/match_labels.csv` | Pairs for hand labelling | `bin/label-matches` | `bin/precision` | yes |
 | `data/agent_fix_log.jsonl` | Every agent fix attempt | `bin/agent-fix` | `/health` | yes |
 | `data/agent_fixes/<scenario>.diff` | The passing fix per scenario | `bin/agent-fix` | people | yes |
-| `docs/*.png`, `docs/console.gif` | README images | `bin/screenshots`, `bin/frames-to-gif` | README | yes |
+| `docs/*.png`, `docs/console.gif` | Demo images | `bin/screenshots`, `bin/frames-to-gif` | `docs/findings.md` | yes |
 | `private/` | Untrimmed originals and other local material | `bin/trim-fixtures`, by hand | nothing in the code | no (ignored) |
 | `.env` | `SEARCHAPI_API_KEY` | by hand | mise | no (ignored) |
 | `tmp/` | Console recording frames | `bin/screenshots` | `bin/frames-to-gif` | no (ignored) |
