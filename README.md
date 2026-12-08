@@ -1,6 +1,8 @@
 # cross-shop
 
-[![tests](https://github.com/bok1c4/cross-shop/actions/workflows/test.yml/badge.svg)](https://github.com/bok1c4/cross-shop/actions/workflows/test.yml)
+Cross-store product search over Amazon, eBay and Shein through SearchApi, with my own eBay parser compared field by field. Ruby, Sinatra.
+
+`web` · `Ruby` `Sinatra` `Nokogiri` · [![tests](https://github.com/bok1c4/cross-shop/actions/workflows/test.yml/badge.svg)](https://github.com/bok1c4/cross-shop/actions/workflows/test.yml) · [bok1c4.com](https://bok1c4.com/#work)
 
 ## What it is
 
